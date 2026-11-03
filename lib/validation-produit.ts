@@ -1,0 +1,21 @@
+import { z } from "zod";
+
+export const produitSchema = z.object({
+  nom: z.string().trim().min(2, "Nom : 2 caractères minimum"),
+  reference: z.string().trim().min(1, "Référence obligatoire"),
+  code: z.string().trim().optional().or(z.literal("")),
+  description: z.string().trim().optional().or(z.literal("")),
+  prix: z
+    .union([z.string(), z.number()])
+    .optional()
+    .transform((v) => {
+      if (v === "" || v === undefined) return null;
+      const n = typeof v === "string" ? parseFloat(v) : v;
+      return isNaN(n) ? null : n;
+    }),
+  image: z.string().trim().optional().or(z.literal("")),
+  couleurs: z.string().trim().optional().or(z.literal("")),
+  dimensions: z.string().trim().optional().or(z.literal("")),
+  disponible: z.boolean().optional().default(true),
+  actif: z.boolean().optional().default(true),
+});
