@@ -27,7 +27,8 @@ export function EvolutionCAChart({ data }: { data: { date: string; montant: numb
         <YAxis axisLine={false} tickLine={false} tick={{ fill: "#6b7280", fontSize: 12 }} />
         <Tooltip
           contentStyle={{ borderRadius: "8px", border: "1px solid #e5e7eb" }}
-          formatter={(value: number) => [`${value.toFixed(2)} DT`, "CA"]}
+          //formatter={(value: number) => [`${value.toFixed(2)} DT`, "CA"]}
+          formatter={(value: any) => [`${value} DT`, "CA"]}
         />
         <Line type="monotone" dataKey="montant" stroke="#3b82f6" strokeWidth={3} dot={{ r: 4 }} activeDot={{ r: 8 }} />
       </LineChart>
