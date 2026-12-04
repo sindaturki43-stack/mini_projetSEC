@@ -1,0 +1,160 @@
+{
+  "meilleur_modele": "Linear Regression",
+  "linear_regression": {
+    "rmse": 6.09,
+    "r2": 0.0694
+  },
+  "random_forest": {
+    "rmse": 6.78,
+    "r2": -0.1539
+  },
+  "top_produits": [
+    {
+      "nom": "Fenêtre coulissante EX60 Prestige",
+      "quantite": 18.0
+    },
+    {
+      "nom": "Porte accordéon TF75",
+      "quantite": 16.0
+    },
+    {
+      "nom": "Profilé Aluminium 60x60",
+      "quantite": 12.0
+    },
+    {
+      "nom": "Garde-corps GS85",
+      "quantite": 11.0
+    },
+    {
+      "nom": "Tôle aluminium 2mm",
+      "quantite": 10.0
+    }
+  ],
+  "previsions_mois_prochain": [
+    {
+      "produit": "Porte blindée 75",
+      "quantite_prevue": 14.7,
+      "prix_moyen": 2500.0
+    },
+    {
+      "produit": "Fenêtre battante EX45 Prestige",
+      "quantite_prevue": 14.6,
+      "prix_moyen": 380.0
+    },
+    {
+      "produit": "Porte accordéon TF75",
+      "quantite_prevue": 13.5,
+      "prix_moyen": 1250.0
+    },
+    {
+      "produit": "Profilé Aluminium 60x60",
+      "quantite_prevue": 12.0,
+      "prix_moyen": 38.0
+    },
+    {
+      "produit": "Tôle aluminium 2mm",
+      "quantite_prevue": 9.9,
+      "prix_moyen": 45.0
+    },
+    {
+      "produit": "Garde-corps GS85",
+      "quantite_prevue": 8.1,
+      "prix_moyen": 850.0
+    },
+    {
+      "produit": "Profilé Aluminium Brut 40x40",
+      "quantite_prevue": 6.1,
+      "prix_moyen": 25.5
+    },
+    {
+      "produit": "Fenêtre coulissante EX60 Prestige",
+      "quantite_prevue": 3.1,
+      "prix_moyen": 450.0
+    }
+  ],
+  "mois_prevu": 11,
+  "graphique_previsions": [
+    {
+      "produit": "Fenêtre coulissante EX60 Prestige",
+      "historique": [
+        18,
+        19,
+        21,
+        23,
+        25,
+        27
+      ],
+      "previsions": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        8
+      ],
+      "labels": [
+        "Jan",
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai",
+        "Juin"
+      ]
+    },
+    {
+      "produit": "Profilé Aluminium Brut 40x40",
+      "historique": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "previsions": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "labels": [
+        "Jan",
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai",
+        "Juin"
+      ]
+    },
+    {
+      "produit": "Fenêtre battante EX45 Prestige",
+      "historique": [
+        9,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "previsions": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "labels": [
+        "Jan",
+        "Fév",
+        "Mar",
+        "Avr",
+        "Mai",
+        "Juin"
+      ]
+    }
+  ],
+  "date_analyse": "2026-11-15 13:23"
+}

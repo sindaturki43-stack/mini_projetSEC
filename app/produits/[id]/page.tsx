@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import { prisma } from "@/lib/prisma";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BoutonActionProduit from "@/components/public/BoutonActionProduit";
+import ProduitGallery from "@/components/public/ProduitGallery";
 import { getSession } from "@/lib/session";
 
 type Params = { params: Promise<{ id: string }> };
@@ -28,8 +28,12 @@ export default async function ProduitDetailPage({ params }: Params) {
   const couleurs = produit.couleurs?.split(",").map((c) => c.trim()).filter(Boolean) ?? [];
   const dimensions = produit.dimensions?.split(",").map((d) => d.trim()).filter(Boolean) ?? [];
 
+  // 👇 Récupérer toutes les images (couverture + galerie)
+  const toutesLesImages = produit.images 
+    ? produit.images.split(",").map((img) => img.trim()).filter(Boolean)
+    : (produit.image ? [produit.image] : []);
+
   return (
-    // 👇 backgroundColor forcé en blanc
     <div style={{ backgroundColor: "#f9fafb", color: "#111827" }} className="min-h-screen">
       <Navbar />
 
@@ -62,14 +66,9 @@ export default async function ProduitDetailPage({ params }: Params) {
         </div>
 
         <div className="grid gap-10 lg:grid-cols-2">
-          {/* Image */}
-          <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-gray-200 shadow-sm" style={{ backgroundColor: "#ffffff" }}>
-            {produit.image ? (
-              <Image src={produit.image} alt={produit.nom} fill className="object-cover" priority />
-            ) : (
-              <div className="flex h-full items-center justify-center text-6xl text-gray-300">📦</div>
-            )}
-          </div>
+          
+          {/* 👇 GALERIE INTERACTIVE */}
+          <ProduitGallery images={toutesLesImages} nom={produit.nom} />
 
           {/* Détails */}
           <div className="flex flex-col justify-center">

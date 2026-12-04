@@ -63,7 +63,6 @@ export default function ProduitForm({
         return;
       }
       const { urls } = await res.json();
-      // 👇 On ajoute les nouvelles URLs à la liste
       setImageUrls(prev => [...prev, ...urls]);
     } catch {
       setError("Erreur lors de l'upload");
@@ -87,15 +86,17 @@ export default function ProduitForm({
       code: formData.get("code"),
       description: formData.get("description"),
       prix: formData.get("prix"),
-      image: imageUrls[0] || null, // 👈 La 1ère image sert de couverture
-      images: imageUrls.join(","), // 👈 Toutes les images
+      image: imageUrls[0] || null,
+      images: imageUrls.join(","),
       couleurs: formData.get("couleurs"),
       dimensions: formData.get("dimensions"),
-      stock: parseInt(formData.get("stock") as string) || 0,
+      stock: parseInt(formData.get("stock") as string) || 0, // 👈 Stock bien envoyé
       categorieId: formData.get("categorieId") ? parseInt(formData.get("categorieId") as string) : null,
       disponible: formData.get("disponible") === "on",
       actif: formData.get("actif") === "on",
     };
+
+    console.log("📤 Données envoyées à l'API :", data); // Pour déboguer
 
     const url = isEdit ? `/api/produits/${initial!.id}` : "/api/produits";
     const method = isEdit ? "PUT" : "POST";
@@ -200,7 +201,6 @@ export default function ProduitForm({
             </div>
           </div>
 
-          {/* 👇 CHAMP IMAGES MULTIPLES */}
           <div className="rounded-xl border border-gray-200 bg-white p-6">
             <h3 className="mb-4 text-sm font-semibold text-gray-900">Images (multiples)</h3>
             <div className="space-y-3">

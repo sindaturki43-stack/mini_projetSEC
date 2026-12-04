@@ -14,6 +14,7 @@ const menu = [
   { href: "/admin/factures", label: "Factures", icon: "🧾" },
   { href: "/admin/livraisons", label: "Livraisons", icon: "🚚" },
   { href: "/admin/statistiques", label: "Statistiques", icon: "📈" },
+  { href: "/admin/prediction", label: "Prédiction des ventes", icon: "🔮" },
 ];
 
 export default function AdminSidebar() {

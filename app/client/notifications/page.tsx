@@ -1,71 +1,67 @@
-import { getSession } from "@/lib/session";
-import { prisma } from "@/lib/prisma";
+"use client"; // 👈 On ajoute ça pour utiliser le localStorage et les clics
+
+import { useState, useEffect } from "react";
 import Link from "next/link";
 
-export default async function NotificationsPage() {
-  const session = await getSession();
-  if (!session) return null;
+export default function NotificationsPage() {
+  const [notifications, setNotifications] = useState<any[]>([]);
+  const [readIds, setReadIds] = useState<string[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  // Récupérer les événements récents du client
-  const [commandes, devis, factures] = await Promise.all([
-    prisma.commande.findMany({
-      where: { clientId: session.userId },
-      orderBy: { createdAt: "desc" },
-      take: 5,
-    }),
-    prisma.devis.findMany({
-      where: { clientId: session.userId },
-      orderBy: { createdAt: "desc" },
-      take: 5,
-    }),
-    prisma.facture.findMany({
-      where: { clientId: session.userId },
-      orderBy: { createdAt: "desc" },
-      take: 5,
-    }),
-  ]);
+  // 1. Charger les données depuis l'API et le localStorage
+  useEffect(() => {
+    const loadData = async () => {
+      const storedRead = JSON.parse(localStorage.getItem("readNotifications") || "[]");
+      setReadIds(storedRead);
 
-  // Construire la liste des notifications
-  const notifications = [
-    ...commandes.map((cmd) => ({
-      id: `cmd-${cmd.id}`,
-      type: "commande",
-      title: `Commande ${cmd.numero}`,
-      message: `Votre commande a été enregistrée. Statut actuel : ${cmd.statut.replace("_", " ")}.`,
-      date: cmd.createdAt,
-      icon: "📦",
-      color: "bg-blue-100 text-blue-700",
-      link: `/client/commandes`,
-    })),
-    ...devis.map((d) => ({
-      id: `dev-${d.id}`,
-      type: "devis",
-      title: `Facture Pro forma ${d.numero}`,
-      message: `Votre devis a été généré. Montant estimé : ${d.total.toFixed(2)} DT.`,
-      date: d.createdAt,
-      icon: "📄",
-      color: "bg-orange-100 text-orange-700",
-      link: `/client/devis/${d.id}`,
-    })),
-    ...factures.map((f) => ({
-      id: `fac-${f.id}`,
-      type: "facture",
-      title: `Facture définitive ${f.numero}`,
-      message: `Votre facture définitive est disponible. Montant : ${f.total.toFixed(2)} DT.`,
-      date: f.createdAt,
-      icon: "🧾",
-      color: "bg-green-100 text-green-700",
-      link: `/client/factures/${f.id}`,
-    })),
-  ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+      const res = await fetch("/api/notifications");
+      if (res.ok) {
+        const data = await res.json();
+        setNotifications(data.notifications);
+      }
+      setLoading(false);
+    };
+    loadData();
+  }, []);
+
+  // 2. Fonction pour marquer comme lu
+  const markAsRead = (id: string) => {
+    if (!readIds.includes(id)) {
+      const newReadIds = [...readIds, id];
+      setReadIds(newReadIds);
+      localStorage.setItem("readNotifications", JSON.stringify(newReadIds));
+      
+      // Mettre à jour la cloche du Header instantanément
+      window.dispatchEvent(new Event("notificationsUpdated"));
+    }
+  };
+
+  // 3. Fonction pour tout marquer comme lu
+  const markAllAsRead = () => {
+    const allIds = notifications.map(n => n.id);
+    setReadIds(allIds);
+    localStorage.setItem("readNotifications", JSON.stringify(allIds));
+    window.dispatchEvent(new Event("notificationsUpdated"));
+  };
+
+  const unreadCount = notifications.filter(n => !readIds.includes(n.id)).length;
+
+  if (loading) return <div className="p-6">Chargement...</div>;
 
   return (
     <div className="space-y-6 max-w-4xl">
-      <div>
-        <h2 className="text-2xl font-bold text-gray-900">Notifications</h2>
-        <p className="mt-1 text-sm text-gray-600">
-          Suivez l'état de vos commandes, devis et factures.
-        </p>
+      <div className="flex justify-between items-center">
+        <div>
+          <h2 className="text-2xl font-bold text-gray-900">Notifications</h2>
+          <p className="mt-1 text-sm text-gray-600">
+            {unreadCount} non lue(s) sur {notifications.length}
+          </p>
+        </div>
+        {unreadCount > 0 && (
+          <button onClick={markAllAsRead} className="text-sm font-medium text-blue-600 hover:text-blue-800 flex items-center gap-1">
+            ✔ Tout marquer comme lu
+          </button>
+        )}
       </div>
 
       {notifications.length === 0 ? (
@@ -78,30 +74,40 @@ export default async function NotificationsPage() {
         </div>
       ) : (
         <div className="space-y-3">
-          {notifications.map((notif) => (
-            <Link
-              key={notif.id}
-              href={notif.link}
-              className="flex items-start gap-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition hover:border-blue-500 hover:shadow-md"
-            >
-              <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-lg ${notif.color}`}>
-                {notif.icon}
-              </div>
-              <div className="flex-1">
-                <p className="font-semibold text-gray-900">{notif.title}</p>
-                <p className="mt-1 text-sm text-gray-600">{notif.message}</p>
-                <p className="mt-1 text-xs text-gray-400">
-                  {new Date(notif.date).toLocaleDateString("fr-FR", { 
-                    day: "numeric", 
-                    month: "long", 
-                    year: "numeric",
-                    hour: "2-digit",
-                    minute: "2-digit"
-                  })}
-                </p>
-              </div>
-            </Link>
-          ))}
+          {notifications.map((notif) => {
+            const isRead = readIds.includes(notif.id);
+
+            return (
+              <Link
+                key={notif.id}
+                href={notif.link}
+                onClick={() => markAsRead(notif.id)}
+                className={`flex items-start gap-4 rounded-xl border p-4 shadow-sm transition hover:border-blue-500 hover:shadow-md ${
+                  isRead ? "border-gray-200 bg-white" : "border-blue-200 bg-blue-50/30"
+                }`}
+              >
+                <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-lg ${notif.color}`}>
+                  {notif.icon}
+                </div>
+                <div className="flex-1">
+                  <div className="flex items-center justify-between">
+                    <p className={`font-semibold ${isRead ? "text-gray-700" : "text-gray-900"}`}>
+                      {notif.title}
+                    </p>
+                    {!isRead && <span className="h-2 w-2 rounded-full bg-blue-600"></span>}
+                  </div>
+                  <p className={`mt-1 text-sm ${isRead ? "text-gray-500" : "text-gray-600"}`}>
+                    {notif.message}
+                  </p>
+                  <p className="mt-1 text-xs text-gray-400">
+                    {new Date(notif.date).toLocaleDateString("fr-FR", { 
+                      day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit"
+                    })}
+                  </p>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       )}
     </div>
