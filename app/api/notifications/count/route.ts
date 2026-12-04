@@ -7,7 +7,7 @@ export async function GET() {
     const session = await getSession();
     if (!session) return NextResponse.json({ ids: [] }, { status: 401 });
 
-    const userId = session.userId;
+    const userId = session.userId || (session.user && session.user.id);
     if (!userId) return NextResponse.json({ ids: [] });
 
     const [commandes, devis, factures] = await Promise.all([
