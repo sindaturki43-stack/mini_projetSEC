@@ -29,7 +29,7 @@ export default async function ClientDetailPage({ params }: Params) {
 
   return (
     <div className="space-y-6 max-w-4xl">
-      {/* Bouton retour et titre */}
+      {/* Bouton retour et titre */}g
       <div>
         <Link href="/admin/clients" className="text-sm text-gray-500 hover:text-blue-600">
           ← Retour aux clients
