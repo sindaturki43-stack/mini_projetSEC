@@ -2,7 +2,7 @@ import { prisma } from "@/lib/prisma";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CatalogueClient from "@/components/public/CatalogueClient";
-
+export const dynamic = 'force-dynamic';
 export default async function ProduitsPublicPage() {
   // 1. Récupérer les catégories
   const categories = await prisma.categorie.findMany({
