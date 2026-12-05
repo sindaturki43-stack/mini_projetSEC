@@ -72,7 +72,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
             <input name="phone" type="tel" placeholder="Ex : 98 123 456" className={inputCls} />
           </div>
 
-          {/* 👇 CARTE INTERACTIVE POUR L'ADRESSE */}
+          {/*  CARTE INTERACTIVE POUR L'ADRESSE */}
           <div>
             <label className="mb-1.5 block text-sm font-medium text-gray-700">
               Adresse de livraison

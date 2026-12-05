@@ -38,7 +38,7 @@ export default function ContactPage() {
                 <div>
                   <p className="font-semibold text-gray-900">Téléphone</p>
                   <p className="text-sm text-gray-600">72 271 791</p>
-                  <p className="text-sm text-gray-600">98 309 756 (Samir Boumaila)</p>
+                  
                 </div>
               </div>
 

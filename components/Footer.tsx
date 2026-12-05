@@ -38,7 +38,6 @@ export default function Footer() {
             <li>Avenue Ennasr, Bir Challouf</li>
             <li>El Assouak, Nabeul 8000</li>
             <li>📞 72 271 791</li>
-            <li>📱 98 309 756</li>
           </ul>
         </div>
       </div>
