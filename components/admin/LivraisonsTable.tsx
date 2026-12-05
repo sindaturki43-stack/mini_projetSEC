@@ -62,6 +62,8 @@ export default function LivraisonsTable({
             <tr>
               <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-gray-600">Commande</th>
               <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-gray-600">Client & Adresse</th>
+              {/* 👇 NOUVELLE COLONNE */}
+              <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-gray-600">Date prévue</th>
               <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-gray-600">Statut</th>
               <th className="px-4 py-3 text-right text-xs font-semibold uppercase text-gray-600">Actions</th>
             </tr>
@@ -77,6 +79,12 @@ export default function LivraisonsTable({
                   <p className="font-medium text-gray-900">{cmd.client.name}</p>
                   <p className="text-sm text-gray-600">{cmd.adresseLivraison}</p>
                   <p className="text-xs text-gray-500">Tél: {cmd.client.phone || "Non renseigné"}</p>
+                </td>
+                {/* 👇 NOUVELLE CELLULE POUR LA DATE */}
+                <td className="px-4 py-4 text-sm text-gray-700">
+                  {cmd.dateLivraisonPrevue 
+                    ? new Date(cmd.dateLivraisonPrevue).toLocaleDateString("fr-FR") 
+                    : "Non définie"}
                 </td>
                 <td className="px-4 py-4">{getStatutBadge(cmd.statut)}</td>
                 <td className="px-4 py-4 text-right">

@@ -78,7 +78,7 @@ export default async function ClientDevisPage() {
                       </div>
                       <div className="text-right">
                         <span className="text-gray-500">x{ligne.quantite}</span>
-                        <span className="ml-4 font-medium">{(ligne.quantite * ligne.prixUnitaire).toFixed(2)} DT</span>
+                        <span className="ml-4 font-medium text-gray-900">{(ligne.quantite * ligne.prixUnitaire).toFixed(2)} DT</span>
                       </div>
                     </li>
                   ))}

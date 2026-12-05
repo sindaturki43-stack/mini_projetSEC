@@ -1,5 +1,6 @@
 import pandas as pd
 import numpy as np
+import math
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression
 from sklearn.ensemble import RandomForestRegressor
@@ -49,6 +50,12 @@ r2_lr = r2_score(y_test, y_pred_lr)
 rmse_rf = np.sqrt(mean_squared_error(y_test, y_pred_rf))
 r2_rf = r2_score(y_test, y_pred_rf)
 
+# 👇 CORRECTION : Remplacer NaN par 0
+if math.isnan(r2_lr): r2_lr = 0.0
+if math.isnan(r2_rf): r2_rf = 0.0
+if math.isnan(rmse_lr): rmse_lr = 0.0
+if math.isnan(rmse_rf): rmse_rf = 0.0
+
 print("\n" + "="*50)
 print("COMPARAISON DES PERFORMANCES")
 print("="*50)
@@ -58,14 +65,13 @@ print(f"Random Forest     : RMSE = {rmse_rf:.2f}, R² = {r2_rf:.4f}")
 # ==========================================
 # 5. SÉLECTION DU MEILLEUR MODÈLE 
 # ==========================================
-# On choisit le modèle qui a le R² le plus élevé
 if r2_rf > r2_lr:
     best_model_name = "Random Forest"
-    best_model_obj = rf # On garde l'objet Random Forest entraîné
+    best_model_obj = rf
     print("\n✅ MEILLEUR MODÈLE : Random Forest")
 else:
     best_model_name = "Linear Regression"
-    best_model_obj = lr # On garde l'objet Régression Linéaire entraîné
+    best_model_obj = lr
     print("\n✅ MEILLEUR MODÈLE : Linear Regression")
 
 # ==========================================
@@ -99,7 +105,6 @@ for product_name in df['Product'].unique():
         'Unit Price': [prix_moyen]
     })
     
-    # 👇 ICI ON UTILISE UNIQUEMENT LE MEILLEUR MODÈLE (best_model_obj)
     prediction = best_model_obj.predict(X_pred)[0]
     
     if prediction > 0:
@@ -112,7 +117,7 @@ for product_name in df['Product'].unique():
 previsions = sorted(previsions, key=lambda x: x['quantite_prevue'], reverse=True)
 
 # ==========================================
-# 8. PRÉDICTIONS DÉTAILLÉES POUR LE GRAPHIQUE (Avec LE MEILLEUR MODÈLE)
+# 8. PRÉDICTIONS DÉTAILLÉES POUR LE GRAPHIQUE
 # ==========================================
 mois_historique = [1, 2, 3, 4, 5, 6]
 labels_mois = ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin"]
@@ -132,7 +137,6 @@ for product_name in df['Product'].unique()[:3]:
             'Month': [mois],
             'Unit Price': [prix_moyen]
         })
-        # 👇 ICI AUSSI ON UTILISE LE MEILLEUR MODÈLE
         pred = best_model_obj.predict(X_pred)[0]
         ventes_prevues.append(max(0, int(pred)))
     

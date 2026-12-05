@@ -66,13 +66,7 @@ export default function PredictionPage() {
           </div>
           <div className="h-10 w-10 bg-green-100 rounded-full flex items-center justify-center text-green-600">📈</div>
         </div>
-        <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex items-center justify-between">
-          <div>
-            <p className="text-xs text-gray-500 uppercase font-semibold">Modèle sélectionné</p>
-            <p className="text-lg font-bold text-gray-900">{data.meilleur_modele}</p>
-          </div>
-          <div className="h-10 w-10 bg-purple-100 rounded-full flex items-center justify-center text-purple-600">🤖</div>
-        </div>
+        
         <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex items-center justify-between">
           <div>
             <p className="text-xs text-gray-500 uppercase font-semibold">Alertes Stock</p>

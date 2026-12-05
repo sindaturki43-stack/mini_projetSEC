@@ -46,9 +46,9 @@ export default async function FactureDocumentPage({ params }: Params) {
           <div className="text-right">
             <h1 className="text-3xl font-bold text-gray-900">FACTURE</h1>
             <p className="mt-2 text-sm font-medium text-green-600">Statut : {facture.statut}</p>
-            <p className="mt-4 text-sm"><strong>N° :</strong> {facture.numero}</p>
-            <p className="text-sm"><strong>Date :</strong> {new Date(facture.createdAt).toLocaleDateString("fr-FR")}</p>
-            <p className="text-sm text-gray-500">Commande : {facture.commande.numero}</p>
+            <p className="mt-4 text-sm text-gray-900"><strong>N° :</strong> {facture.numero}</p>
+            <p className="text-sm text-gray-900"><strong>Date :</strong> {new Date(facture.createdAt).toLocaleDateString("fr-FR")}</p>
+            <p className="text-sm text-gray-900">Commande : {facture.commande.numero}</p>
           </div>
         </div>
 
@@ -63,7 +63,7 @@ export default async function FactureDocumentPage({ params }: Params) {
 
         {/* Tableau des produits */}
         <table className="mt-8 w-full text-sm">
-          <thead className="border-b-2 border-gray-300 text-left">
+          <thead className="border-b-2 border-gray-300 text-left text-gray-900">
             <tr>
               <th className="py-2">Désignation</th>
               <th className="py-2 text-center">Qté</th>

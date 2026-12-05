@@ -55,6 +55,7 @@ export async function PUT(req: Request, { params }: Params) {
       stock: data.stock || 0,
       disponible: data.disponible,
       actif: data.actif,
+      categorieId: data.categorieId ? Number(data.categorieId) : null, 
     },
   });
 

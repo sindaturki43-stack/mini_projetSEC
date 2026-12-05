@@ -46,8 +46,8 @@ export default async function DevisDocumentPage({ params }: Params) {
           <div className="text-right">
             <h1 className="text-3xl font-bold text-gray-900">FACTURE PRO FORMA</h1>
             <p className="mt-2 font-medium text-red-600">*** Non payée ***</p>
-            <p className="mt-4 text-sm"><strong>N° :</strong> {devis.numero}</p>
-            <p className="text-sm"><strong>Date :</strong> {new Date(devis.createdAt).toLocaleDateString("fr-FR")}</p>
+            <p className="mt-4 text-sm text-gray-900"><strong>N° :</strong> {devis.numero}</p>
+            <p className="text-sm text-gray-900"><strong>Date :</strong> {new Date(devis.createdAt).toLocaleDateString("fr-FR")}</p>
           </div>
         </div>
 
@@ -62,7 +62,7 @@ export default async function DevisDocumentPage({ params }: Params) {
 
         {/* Tableau des produits */}
         <table className="mt-8 w-full text-sm">
-          <thead className="border-b-2 border-gray-300 text-left">
+          <thead className="border-b-2 border-gray-300 text-left text-gray-900">
             <tr>
               <th className="py-2">Désignation</th>
               <th className="py-2 text-center">Couleur / Dim.</th>
@@ -76,7 +76,7 @@ export default async function DevisDocumentPage({ params }: Params) {
               <tr key={ligne.id}>
                 <td className="py-3">
                   <p className="font-medium text-gray-900">{ligne.produit.nom}</p>
-                  <p className="text-xs text-gray-500">Réf: {ligne.produit.reference}</p>
+                  <p className="text-xs text-gray-700">Réf: {ligne.produit.reference}</p>
                 </td>
                 <td className="py-3 text-center text-xs text-gray-700">
                   {ligne.couleur && <div>{ligne.couleur}</div>}

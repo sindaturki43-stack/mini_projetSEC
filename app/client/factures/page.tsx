@@ -59,7 +59,7 @@ export default async function ClientFacturesPage() {
                     f.statut === "PAYEE" ? "bg-green-100 text-green-700" : "bg-orange-100 text-orange-700"
                   }`}>
                     {f.statut}
-                  </span>
+                  </span> 
                   <Link 
                     href={`/client/factures/${f.id}`} 
                     className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 transition"
@@ -80,7 +80,7 @@ export default async function ClientFacturesPage() {
                       </div>
                       <div className="text-right">
                         <span className="text-gray-500">x{ligne.quantite}</span>
-                        <span className="ml-4 font-medium">{(ligne.quantite * ligne.prixUnitaire).toFixed(2)} DT</span>
+                        <span className="ml-4 font-semibold text-gray-900">{(ligne.quantite * ligne.prixUnitaire).toFixed(2)} DT</span>
                       </div>
                     </li>
                   ))}

@@ -47,6 +47,12 @@ export default async function ClientCommandesPage() {
                   <p className="text-sm text-gray-500">
                     Passée le {new Date(cmd.createdAt).toLocaleDateString("fr-FR")}
                   </p>
+                  {/*   LA DATE PRÉVISIONNELLE ICI */}
+                  {cmd.dateLivraisonPrevue && (
+                    <p className="text-sm text-green-700 font-medium mt-1">
+                      Livraison prévue le {new Date(cmd.dateLivraisonPrevue).toLocaleDateString("fr-FR")}
+                    </p>
+                  )}
                 </div>
                 <div className="flex items-center gap-4">
                   <div className="text-right">
@@ -77,7 +83,7 @@ export default async function ClientCommandesPage() {
                       </div>
                       <div className="text-right">
                         <span className="text-gray-500">x{ligne.quantite}</span>
-                        <span className="ml-4 font-medium">{(ligne.quantite * ligne.prixUnitaire).toFixed(2)} DT</span>
+                        <span className="ml-4 font-medium text-gray-900">{(ligne.quantite * ligne.prixUnitaire).toFixed(2)} DT</span>
                       </div>
                     </li>
                   ))}

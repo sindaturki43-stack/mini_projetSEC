@@ -51,6 +51,7 @@ export async function POST(req: Request) {
       stock: data.stock || 0, 
       disponible: data.disponible,
       actif: data.actif,
+      categorieId: data.categorieId ? Number(data.categorieId) : null, 
     },
   });
 

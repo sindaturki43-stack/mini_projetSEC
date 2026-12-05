@@ -94,7 +94,7 @@ export default function NouveauDevisPage() {
                     <label className="text-xs text-gray-500">Couleur souhaitée</label>
                     <input 
                       placeholder="Ex: Noir, Blanc..."
-                      className="w-full rounded border border-gray-200 p-2 text-sm mt-1"
+                      className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 focus:border-blue-500 focus:outline-none"
                       onChange={(e) => {
                         const newPanier = [...panier];
                         newPanier[index].couleur = e.target.value;
@@ -106,7 +106,7 @@ export default function NouveauDevisPage() {
                     <label className="text-xs text-gray-500">Dimensions / Longueur</label>
                     <input 
                       placeholder="Ex: 2m, 3m..."
-                      className="w-full rounded border border-gray-200 p-2 text-sm mt-1"
+                      className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 focus:border-blue-500 focus:outline-none"
                       onChange={(e) => {
                         const newPanier = [...panier];
                         newPanier[index].dimensions = e.target.value;
@@ -125,7 +125,7 @@ export default function NouveauDevisPage() {
               value={notes} 
               onChange={(e) => setNotes(e.target.value)}
               rows={3}
-              className="w-full rounded-lg border border-gray-200 p-3 text-sm"
+              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 focus:border-blue-500 focus:outline-none"
               placeholder="Précisions sur votre projet..."
             />
           </div>

@@ -18,12 +18,22 @@ export const produitSchema = z.object({
   couleurs: z.string().trim().optional().or(z.literal("")),
   dimensions: z.string().trim().optional().or(z.literal("")),
   stock: z.union([z.string(), z.number()])
-  .optional()
-  .transform((v) => {
-    if (v === "" || v === undefined) return 0;
-    const n = typeof v === "string" ? parseInt(v, 10) : v;
-    return isNaN(n) ? 0 : n;
-  }),
+    .optional()
+    .transform((v) => {
+      if (v === "" || v === undefined) return 0;
+      const n = typeof v === "string" ? parseInt(v, 10) : v;
+      return isNaN(n) ? 0 : n;
+    }),
   disponible: z.boolean().optional().default(true),
   actif: z.boolean().optional().default(true),
+  
+  
+  categorieId: z.union([z.string(), z.number()])
+    .optional()
+    .nullable()
+    .transform((v) => {
+      if (v === "" || v === undefined || v === null) return null;
+      const n = typeof v === "string" ? parseInt(v, 10) : v;
+      return isNaN(n) ? null : n;
+    }),
 });

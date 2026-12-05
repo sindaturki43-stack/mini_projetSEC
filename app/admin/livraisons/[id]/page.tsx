@@ -77,11 +77,11 @@ export default async function LivraisonDetailPage({ params }: Params) {
             <li key={ligne.id} className="flex justify-between py-3 text-sm">
               <div>
                 <p className="font-medium text-gray-900">{ligne.produit.nom}</p>
-                <p className="text-gray-500">Réf: {ligne.produit.reference}</p>
+                <p className="text-xs text-gray-700">Réf: {ligne.produit.reference}</p>
               </div>
               <div className="text-right">
-                <p className="text-gray-500">Quantité : {ligne.quantite}</p>
-                <p className="font-medium">{(ligne.quantite * ligne.prixUnitaire).toFixed(2)} DT</p>
+                <p className="text-sm text-gray-700">Quantité : {ligne.quantite}</p>
+                <p className="text-sm font-medium text-gray-900">{(ligne.quantite * ligne.prixUnitaire).toFixed(2)} DT</p>
               </div>
             </li>
           ))}
@@ -92,7 +92,7 @@ export default async function LivraisonDetailPage({ params }: Params) {
       <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
         <div className="flex justify-between text-sm mb-2">
           <span className="text-gray-600">Frais de livraison</span>
-          <span className="font-medium">{commande.fraisLivraison.toFixed(2)} DT</span>
+          <span className="text-gray-900 font-medium">{commande.fraisLivraison.toFixed(2)} DT</span>
         </div>
         <div className="flex justify-between border-t border-gray-200 pt-4 text-lg font-bold">
           <span className="text-gray-900">Total</span>

@@ -43,7 +43,11 @@ export async function POST(req: Request) {
 
     const numero = `CMD-${Date.now()}`;
 
-    // 3. Création de la commande
+    // 👇 3. Calcul de la date prévisionnelle (par exemple, 3 jours après)
+    const datePrevue = new Date();
+    datePrevue.setDate(datePrevue.getDate() + 3);
+
+    // 4. Création de la commande
     const commande = await prisma.commande.create({
       data: {
         numero,
@@ -51,7 +55,9 @@ export async function POST(req: Request) {
         total,
         statut: "EN_ATTENTE",
         adresseLivraison: user.address,
+        fraisLivraison: 7.00, 
         signature: signature || null,
+        dateLivraisonPrevue: datePrevue, // 👈 AJOUTER CETTE LIGNE
         lignes: {
           create: panier.map((item: any) => ({
             produitId: item.id,
@@ -62,7 +68,7 @@ export async function POST(req: Request) {
       },
     });
 
-    // 4. Mise à jour du stock (soustraction)
+    // 5. Mise à jour du stock (soustraction)
     for (const item of panier) {
       await prisma.produit.update({
         where: { id: item.id },

@@ -22,12 +22,21 @@ export default async function FactureDocumentPage({ params }: Params) {
 
   if (!facture || facture.clientId !== session.userId) notFound();
 
-  // 👇 Récupérer la signature depuis la commande
   const signature = facture.commande.signature;
 
   return (
     <div className="min-h-screen bg-gray-100 p-8 print:bg-white print:p-0">
       
+      {/* 👇 AJOUTER CE BLOC STYLE ICI */}
+      <style>{`
+        @media print {
+          aside, header, nav, .no-print { display: none !important; }
+          body, main { margin: 0 !important; padding: 0 !important; background: white !important; }
+          .print-content { width: 100% !important; max-width: 100% !important; box-shadow: none !important; border: none !important; }
+        }
+      `}</style>
+      {/* 👆 FIN DU BLOC STYLE */}
+
       {/* Boutons Retour et Imprimer */}
       <div className="mx-auto mb-4 flex max-w-4xl justify-between print:hidden">
         <Link 
@@ -39,8 +48,8 @@ export default async function FactureDocumentPage({ params }: Params) {
         <PrintButton />
       </div>
 
-      {/* Document A4 */}
-      <div className="mx-auto max-w-4xl bg-white p-12 shadow-lg print:shadow-none">
+      {/* Document A4 (ajout de la classe print-content) */}
+      <div className="mx-auto max-w-4xl bg-white p-12 shadow-lg print:shadow-none print-content">
         
         {/* En-tête */}
         <div className="flex justify-between border-b pb-6">
@@ -53,9 +62,9 @@ export default async function FactureDocumentPage({ params }: Params) {
           <div className="text-right">
             <h1 className="text-3xl font-bold text-gray-900">FACTURE</h1>
             <p className="mt-2 text-sm font-medium text-green-600">Statut : {facture.statut}</p>
-            <p className="mt-4 text-sm"><strong>N° :</strong> {facture.numero}</p>
-            <p className="text-sm"><strong>Date :</strong> {new Date(facture.createdAt).toLocaleDateString("fr-FR")}</p>
-            <p className="text-sm text-gray-500">Commande : {facture.commande.numero}</p>
+            <p className="text-sm text-gray-900"><strong>N° :</strong> {facture.numero}</p>
+            <p className="mt-4 text-sm text-gray-900"><strong>Date :</strong> {new Date(facture.createdAt).toLocaleDateString("fr-FR")}</p>
+            <p className="text-sm text-gray-900">Commande : {facture.commande.numero}</p>
           </div>
         </div>
 
@@ -70,7 +79,7 @@ export default async function FactureDocumentPage({ params }: Params) {
 
         {/* Tableau des produits */}
         <table className="mt-8 w-full text-sm">
-          <thead className="border-b-2 border-gray-300 text-left">
+          <thead className="border-b-2 border-gray-300 text-left text-gray-900">
             <tr>
               <th className="py-2">Désignation</th>
               <th className="py-2 text-center">Qté</th>
