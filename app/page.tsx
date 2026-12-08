@@ -1,8 +1,16 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { prisma } from "@/lib/prisma";
 
-export default function Home() {
+export default async function Home() {
+  // 👇 Récupérer les 4 derniers produits actifs pour les afficher
+  const produits = await prisma.produit.findMany({
+    where: { actif: true },
+    orderBy: { createdAt: "desc" },
+    take: 4, // On affiche les 4 premiers
+  });
+
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
@@ -59,44 +67,56 @@ export default function Home() {
         </div>
       </section>
 
-      {/* NOS CATÉGORIES */}
-      <section className="py-20">
+      {/* 👇 NOS PRODUITS (remplace les catégories) */}
+      <section className="py-20 bg-gray-50">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mb-12 text-center">
             <h2 className="text-3xl font-bold text-gray-900 md:text-4xl">
-              Nos catégories de produits
+              Nos produits 
             </h2>
             <p className="mt-4 text-gray-600">
-              Découvrez notre gamme complète de solutions en aluminium
+              Découvrez une sélection de nos meilleurs produits en aluminium
             </p>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { title: "Menuiserie battante", desc: "Portes et fenêtres classiques" },
-              { title: "Menuiserie coulissante", desc: "Baies vitrées et portes coulissantes" },
-              { title: "Cloisons intérieures", desc: "Séparations élégantes et modernes" },
-              { title: "Volets roulants", desc: "Protection et isolation" },
-              { title: "Garde-corps", desc: "Sécurité et design" },
-              { title: "Façades et brise-soleil", desc: "Architecture contemporaine" },
-              { title: "Pergolas", desc: "Espaces extérieurs ombragés" },
-              { title: "Autres produits", desc: "Solutions sur mesure" },
-            ].map((cat) => (
+            {produits.map((produit) => (
               <Link
-                key={cat.title}
-                href="/produits"
-                className="group rounded-xl border border-gray-200 bg-white p-6 transition hover:border-blue-600 hover:shadow-lg"
+                key={produit.id}
+                href={`/produits/${produit.id}`}
+                className="group rounded-xl border border-gray-200 bg-white overflow-hidden transition hover:border-blue-600 hover:shadow-lg"
               >
-                <div className="mb-4 h-32 rounded-lg bg-gradient-to-br from-gray-100 to-gray-200" />
-                <h3 className="font-semibold text-gray-900 group-hover:text-blue-600">
-                  {cat.title}
-                </h3>
-                <p className="mt-1 text-sm text-gray-500">{cat.desc}</p>
-                <p className="mt-3 text-sm font-medium text-blue-600">
-                  Explorer →
-                </p>
+                <div className="relative h-48 w-full overflow-hidden bg-gray-100">
+                  {produit.image ? (
+                    <img 
+                      src={produit.image} 
+                      alt={produit.nom} 
+                      className="h-full w-full object-cover transition group-hover:scale-105" 
+                    />
+                  ) : (
+                    <div className="flex h-full items-center justify-center text-4xl text-gray-300">📦</div>
+                  )}
+                </div>
+                <div className="p-5">
+                  <h3 className="font-semibold text-gray-900 group-hover:text-blue-600 line-clamp-1">
+                    {produit.nom}
+                  </h3>
+                  <p className="mt-1 text-xs text-gray-500">Réf. {produit.reference}</p>
+                  <p className="mt-3 text-lg font-bold text-blue-600">
+                    {produit.prix ? `${produit.prix.toFixed(2)} DT` : "Prix à confirmer"}
+                  </p>
+                </div>
               </Link>
             ))}
+          </div>
+
+          <div className="mt-10 text-center">
+            <Link 
+              href="/produits" 
+              className="inline-block rounded-full border border-blue-600 px-8 py-3 text-sm font-medium text-blue-600 transition hover:bg-blue-50"
+            >
+              Voir tout le catalogue →
+            </Link>
           </div>
         </div>
       </section>
@@ -116,7 +136,7 @@ export default function Home() {
               className="rounded-full bg-white px-8 py-3 text-sm font-medium text-blue-600 transition hover:bg-gray-100"
             >
               Créer un compte
-            </Link>
+            </Link> 
             <Link
               href="/login"
               className="rounded-full border border-blue-300 px-8 py-3 text-sm font-medium text-white transition hover:bg-blue-700"
