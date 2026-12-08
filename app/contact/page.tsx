@@ -38,7 +38,6 @@ export default function ContactPage() {
                 <div>
                   <p className="font-semibold text-gray-900">Téléphone</p>
                   <p className="text-sm text-gray-600">72 271 791</p>
-                  
                 </div>
               </div>
 
@@ -67,14 +66,15 @@ export default function ContactPage() {
             
             {/* Carte visuelle cliquable */}
             <a 
-              href="https://www.google.com/maps/search/?api=1&query=Avenue+Ennasr+Bir+Challouf+El+Assouak+Nabeul+8000+Tunisie"
+              href="https://www.google.com/maps/place/Societe+ennajah+de+commerce+%22S.E.C%22/@36.450536,10.7181638,17z/data=!3m1!4b1!4m6!3m5!1s0x1302995642d12d4f:0xc9b00ccf2c798950!8m2!3d36.450536!4d10.7207387!16s%2Fg%2F11fmrjq_8l"
               target="_blank"
               rel="noopener noreferrer"
               className="group block overflow-hidden rounded-xl transition hover:shadow-lg"
             >
               <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-gray-100">
+                {/* 👇 NOUVELLES COORDONNÉES ICI */}
                 <iframe
-                  src="https://www.openstreetmap.org/export/embed.html?bbox=10.700%2C36.420%2C10.780%2C36.480&layer=mapnik&marker=36.4513%2C10.7357"
+                  src="https://www.openstreetmap.org/export/embed.html?bbox=10.710%2C36.440%2C10.730%2C36.460&layer=mapnik&marker=36.450536%2C10.7207387"
                   width="100%"
                   height="100%"
                   style={{ border: 0, pointerEvents: "none" }}
@@ -90,7 +90,7 @@ export default function ContactPage() {
 
             <div className="mt-4">
               <a
-                href="https://www.google.com/maps/search/?api=1&query=Avenue+Ennasr+Bir+Challouf+El+Assouak+Nabeul+8000+Tunisie"
+                href="https://www.google.com/maps/place/Societe+ennajah+de+commerce+%22S.E.C%22/@36.450536,10.7181638,17z/data=!3m1!4b1!4m6!3m5!1s0x1302995642d12d4f:0xc9b00ccf2c798950!8m2!3d36.450536!4d10.7207387!16s%2Fg%2F11fmrjq_8l"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 py-3 text-sm font-medium text-white transition hover:bg-blue-700"

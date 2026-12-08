@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { MapContainer, TileLayer, Marker, useMapEvents } from "react-leaflet";
+import { MapContainer, TileLayer, Marker, useMapEvents, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 
@@ -12,13 +12,21 @@ L.Icon.Default.mergeOptions({
   shadowUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png",
 });
 
+// Composant pour recentrer la carte quand la position change
+function RecenterMap({ position }: { position: [number, number] }) {
+  const map = useMap();
+  useEffect(() => {
+    map.setView(position, 17); // Force le recentrage
+  }, [position, map]);
+  return null;
+}
+
 // Composant pour gérer les clics sur la carte
 function LocationMarker({ position, setPosition, setAddress }: any) {
-  const map = useMapEvents({
+  useMapEvents({
     click(e) {
       const { lat, lng } = e.latlng;
       setPosition([lat, lng]);
-      // Appel à l'API OpenStreetMap pour récupérer l'adresse à partir des coordonnées
       fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`)
         .then((res) => res.json())
         .then((data) => {
@@ -31,7 +39,8 @@ function LocationMarker({ position, setPosition, setAddress }: any) {
 }
 
 export default function MapSelector({ 
-  initialPosition = [36.4513, 10.7357], // Coordonnées par défaut (Nabeul)
+  // 👇 COORDONNÉES EXACTES DE LA SEC
+  initialPosition = [36.450536, 10.7207387], 
   onAddressChange 
 }: { 
   initialPosition?: [number, number], 
@@ -43,7 +52,7 @@ export default function MapSelector({
     <div className="h-64 w-full overflow-hidden rounded-lg border border-gray-300">
       <MapContainer
         center={position}
-        zoom={13}
+        zoom={17} 
         scrollWheelZoom={true}
         style={{ height: "100%", width: "100%" }}
       >
@@ -51,6 +60,8 @@ export default function MapSelector({
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
+        {/* 👇 Ce composant force la carte à se recentrer */}
+        <RecenterMap position={position} />
         <LocationMarker 
           position={position} 
           setPosition={setPosition} 

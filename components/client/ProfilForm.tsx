@@ -96,7 +96,10 @@ export default function ProfilForm({ initialUser }: { initialUser: User }) {
         
         {/* Carte interactive */}
         <div className="mb-4">
-          <MapSelector onAddressChange={setAddress} />
+        <MapSelector 
+  initialPosition={[36.450536, 10.7207387]} 
+  onAddressChange={setAddress} 
+/>
         </div>
 
         <div>

@@ -228,7 +228,11 @@ export default function ProduitForm({
                 <div className="grid grid-cols-3 gap-2 mt-4">
                   {imageUrls.map((url, index) => (
                     <div key={index} className="relative aspect-square rounded-lg overflow-hidden bg-gray-100 group">
-                      <Image src={url} alt={`Image ${index + 1}`} fill className="object-cover" />
+                      <img 
+  src={url || ""} 
+  alt={`Image ${index + 1}`} 
+  className="h-full w-full object-cover" 
+/>
                       <button
                         type="button"
                         onClick={() => removeImage(index)}
