@@ -1,7 +1,8 @@
+
 import { getSession } from "@/lib/session";
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
-
+export const dynamic = 'force-dynamic';
 export default async function ClientFacturesPage() {
   const session = await getSession();
   if (!session) return null;
