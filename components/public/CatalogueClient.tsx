@@ -19,7 +19,7 @@ type Categorie = { id: number; nom: string };
 export default function CatalogueClient({ 
   initialProduits, 
   categories,
-  isClient = false // 👈 Par défaut, on est sur le site public
+  isClient = false //  Par défaut, on est sur le site public
 }: { 
   initialProduits: Produit[], 
   categories: Categorie[],
@@ -88,7 +88,7 @@ export default function CatalogueClient({
             >
               <div className="relative h-56 w-full overflow-hidden bg-gray-100">
                 {p.image ? (
-                  <Image src={p.image} alt={p.nom} fill className="object-cover transition group-hover:scale-105" />
+                  <img src={p.image || ""} alt={p.nom} className="h-full w-full object-cover" />
                 ) : (
                   <div className="flex h-full items-center justify-center text-4xl text-gray-300">📦</div>
                 )}

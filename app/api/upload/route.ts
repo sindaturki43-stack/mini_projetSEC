@@ -1,6 +1,4 @@
 import { NextResponse } from "next/server";
-import { writeFile, mkdir } from "fs/promises";
-import { join } from "path";
 import { requireAdmin } from "@/lib/auth-helpers";
 
 export async function POST(req: Request) {
@@ -19,27 +17,26 @@ export async function POST(req: Request) {
 
     const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/jpg"];
     const urls: string[] = [];
-    const uploadDir = join(process.cwd(), "public", "images", "produits");
-    await mkdir(uploadDir, { recursive: true });
 
     for (const file of files) {
+      // On ignore les fichiers non valides
       if (!allowedTypes.includes(file.type)) {
-        continue; // On ignore les fichiers non valides
+        continue; 
       }
+      // On ignore les fichiers trop lourds (> 5Mo)
       if (file.size > 5 * 1024 * 1024) {
-        continue; // On ignore les fichiers trop lourds
+        continue; 
       }
 
-      const ext = file.name.split(".").pop() || "jpg";
-      const timestamp = Date.now();
-      const randomStr = Math.random().toString(36).substring(2, 8);
-      const filename = `${timestamp}-${randomStr}.${ext}`;
-
+      // CONVERSION EN BASE64 (plus de writeFile)
       const bytes = await file.arrayBuffer();
       const buffer = Buffer.from(bytes);
-      await writeFile(join(uploadDir, filename), buffer);
-
-      urls.push(`/images/produits/${filename}`);
+      const base64 = buffer.toString("base64");
+      
+      // On crée une URL "data:image/..." qui contient l'image
+      const dataUrl = `data:${file.type};base64,${base64}`;
+      
+      urls.push(dataUrl);
     }
 
     if (urls.length === 0) {
